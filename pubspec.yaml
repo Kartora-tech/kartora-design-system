@@ -1,0 +1,22 @@
+name: kartora_design_system
+description: "Shared Kartora design tokens, Material 3 theme, reusable UI widgets, domain models, and API client."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.11.5
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/images/
