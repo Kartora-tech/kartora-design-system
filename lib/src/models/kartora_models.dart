@@ -507,8 +507,8 @@ class SavedAddress {
     name: json['name'] as String,
     phone: json['phone'] as String,
     address: json['address'] as String,
-    district: json['district'] as String,
-    isDefault: json['isDefault'] as bool,
+    district: json['district'] as String? ?? '',
+    isDefault: json['isDefault'] as bool? ?? false,
   );
 }
 
@@ -894,5 +894,28 @@ class AuthSession {
   factory AuthSession.fromJson(Map<String, dynamic> json) => AuthSession(
     token: json['token'] as String,
     user: UserProfile.fromJson(json['user'] as Map<String, dynamic>),
+  );
+}
+
+class CartState {
+  const CartState({
+    required this.items,
+    required this.subtotal,
+    required this.deliveryFee,
+    required this.total,
+  });
+
+  final List<CartLine> items;
+  final int subtotal;
+  final int deliveryFee;
+  final int total;
+
+  factory CartState.fromJson(Map<String, dynamic> json) => CartState(
+    items: ((json['items'] as List<dynamic>?) ?? const [])
+        .map((e) => CartLine.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    subtotal: json['subtotal'] as int? ?? 0,
+    deliveryFee: json['deliveryFee'] as int? ?? 0,
+    total: json['total'] as int? ?? 0,
   );
 }
