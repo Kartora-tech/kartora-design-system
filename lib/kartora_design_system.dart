@@ -1,6 +1,7 @@
 export 'src/models/kartora_models.dart';
 export 'src/services/api_client.dart';
 export 'src/theme/kartora_theme.dart';
+export 'src/widgets/kartora_osm_map.dart';
 export 'src/widgets/kartora_surfaces.dart';
 
 String formatCurrency(int amount) => 'Rs. $amount';

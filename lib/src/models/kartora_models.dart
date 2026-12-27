@@ -386,6 +386,13 @@ class Order {
     required this.deliverySlot,
     required this.paymentMethod,
     this.deliveryNote,
+    this.pickupLat = 27.7172,
+    this.pickupLng = 85.3240,
+    this.deliveryLat,
+    this.deliveryLng,
+    this.riderLat,
+    this.riderLng,
+    this.locationUpdatedAt,
     required this.items,
   });
 
@@ -403,9 +410,22 @@ class Order {
   final String deliverySlot;
   final String paymentMethod;
   final String? deliveryNote;
+  final double pickupLat;
+  final double pickupLng;
+  final double? deliveryLat;
+  final double? deliveryLng;
+  final double? riderLat;
+  final double? riderLng;
+  final String? locationUpdatedAt;
   final List<OrderItem> items;
 
-  Order copyWith({String? status, int? milestoneStep}) => Order(
+  Order copyWith({
+    String? status,
+    int? milestoneStep,
+    double? riderLat,
+    double? riderLng,
+    String? locationUpdatedAt,
+  }) => Order(
     id: id,
     dateLabel: dateLabel,
     subtotal: subtotal,
@@ -420,6 +440,13 @@ class Order {
     deliverySlot: deliverySlot,
     paymentMethod: paymentMethod,
     deliveryNote: deliveryNote,
+    pickupLat: pickupLat,
+    pickupLng: pickupLng,
+    deliveryLat: deliveryLat,
+    deliveryLng: deliveryLng,
+    riderLat: riderLat ?? this.riderLat,
+    riderLng: riderLng ?? this.riderLng,
+    locationUpdatedAt: locationUpdatedAt ?? this.locationUpdatedAt,
     items: items,
   );
 
@@ -438,6 +465,13 @@ class Order {
     'deliverySlot': deliverySlot,
     'paymentMethod': paymentMethod,
     'deliveryNote': deliveryNote,
+    'pickupLat': pickupLat,
+    'pickupLng': pickupLng,
+    'deliveryLat': deliveryLat,
+    'deliveryLng': deliveryLng,
+    'riderLat': riderLat,
+    'riderLng': riderLng,
+    'locationUpdatedAt': locationUpdatedAt,
     'items': items.map((e) => e.toJson()).toList(),
   };
 
@@ -456,6 +490,13 @@ class Order {
     deliverySlot: json['deliverySlot'] as String,
     paymentMethod: json['paymentMethod'] as String,
     deliveryNote: json['deliveryNote'] as String?,
+    pickupLat: (json['pickupLat'] as num?)?.toDouble() ?? 27.7172,
+    pickupLng: (json['pickupLng'] as num?)?.toDouble() ?? 85.3240,
+    deliveryLat: (json['deliveryLat'] as num?)?.toDouble(),
+    deliveryLng: (json['deliveryLng'] as num?)?.toDouble(),
+    riderLat: (json['riderLat'] as num?)?.toDouble(),
+    riderLng: (json['riderLng'] as num?)?.toDouble(),
+    locationUpdatedAt: json['locationUpdatedAt'] as String?,
     items: (json['items'] as List<dynamic>)
         .map((e) => OrderItem.fromJson(e as Map<String, dynamic>))
         .toList(),

@@ -223,6 +223,8 @@ class KartoraApiClient {
     required String paymentMethod,
     required List<CartLine> items,
     String? deliveryNote,
+    double? deliveryLat,
+    double? deliveryLng,
   }) async {
     final data = await _request(
       'POST',
@@ -236,9 +238,16 @@ class KartoraApiClient {
         'deliverySlot': deliverySlot,
         'deliveryNote': deliveryNote,
         'paymentMethod': paymentMethod,
+        'deliveryLat': ?deliveryLat,
+        'deliveryLng': ?deliveryLng,
         'items': items.map((i) => {'productId': i.productId, 'quantity': i.quantity}).toList(),
       },
     );
+    return Order.fromJson(data as Map<String, dynamic>);
+  }
+
+  Future<Order> fetchOrderById(String token, String orderId) async {
+    final data = await _request('GET', '/orders/$orderId', token: token);
     return Order.fromJson(data as Map<String, dynamic>);
   }
 
@@ -248,6 +257,21 @@ class KartoraApiClient {
       '/orders/$orderId/status',
       token: token,
       body: {'status': status},
+    );
+    return Order.fromJson(data as Map<String, dynamic>);
+  }
+
+  Future<Order> updateOrderLocation(
+    String token,
+    String orderId, {
+    required double latitude,
+    required double longitude,
+  }) async {
+    final data = await _request(
+      'PATCH',
+      '/orders/$orderId/location',
+      token: token,
+      body: {'latitude': latitude, 'longitude': longitude},
     );
     return Order.fromJson(data as Map<String, dynamic>);
   }
